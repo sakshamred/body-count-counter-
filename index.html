@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Body Count Counter</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0b0b0b, #1a1a1a);
+      color: #fff;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    #count {
+      font-size: 5rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      background: #ff0044;
+      border: none;
+      color: #fff;
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background: #ff3366;
+      transform: scale(1.05);
+    }
+
+    .reset {
+      background: #333;
+    }
+
+    .special {
+      background: #0077ff;
+    }
+
+    .special:hover {
+      background: #3399ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Body Count Counter</h1>
+  <div id="count">0</div>
+
+  <div class="buttons">
+    <button id="krishna" class="special">Krishna Sada Sahay (−1)</button>
+    <button id="mark" class="special">Mark as Conquest (+1)</button>
+    <button id="decrease">−</button>
+    <button id="increase">+</button>
+    <button id="reset" class="reset">Reset</button>
+  </div>
+
+  <script>
+    const countEl = document.getElementById('count');
+    const increaseBtn = document.getElementById('increase');
+    const decreaseBtn = document.getElementById('decrease');
+    const resetBtn = document.getElementById('reset');
+    const krishnaBtn = document.getElementById('krishna');
+    const markBtn = document.getElementById('mark');
+
+    let count = parseInt(localStorage.getItem('bodyCount')) || 0;
+    countEl.textContent = count;
+
+    function updateCount(newValue) {
+      count = Math.max(0, newValue);
+      countEl.textContent = count;
+      localStorage.setItem('bodyCount', count);
+    }
+
+    increaseBtn.onclick = () => updateCount(count + 1);
+    decreaseBtn.onclick = () => updateCount(count > 0 ? count - 1 : 0);
+    resetBtn.onclick = () => updateCount(0);
+    krishnaBtn.onclick = () => updateCount(count > 0 ? count - 1 : 0);
+    markBtn.onclick = () => updateCount(count + 1);
+  </script>
+</body>
+</html>
